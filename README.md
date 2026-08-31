@@ -1,72 +1,46 @@
-# K-pop Product Management System
+# Front-End Security Review — K-pop Product Management System
 
-Full-stack web application for managing K-pop merchandise inventory
-through an admin interface, with product CRUD, image upload, and
-reCAPTCHA-protected login.
+A self-directed security review of the client-side code from a university
+group project, carried out after the coursework was submitted.
 
-> University group project — 5 members (Been, Deft, Kowfang, Mint, Huge).
-> **My role (Deft): Front-end development and UX/UI design.**
-> I designed the interface and implemented the client-side pages,
-> then integrated them with the team's REST API.
+## Background
 
-## Tech Stack
+The base application is a K-pop merchandise management system built by a
+five-person team. **I was the front-end developer** — I designed the UI and
+built the client-side pages in HTML, CSS, and JavaScript, then integrated
+them with the team's REST API. The Node.js web service and MySQL schema were
+built by other team members.
 
-| Layer | Technology |
-|---|---|
-| Front-end | HTML, CSS, JavaScript |
-| Back-end | Node.js, Express.js |
-| Database | MySQL |
-| Other | multer (image upload), reCAPTCHA v2, express-session |
-| API Testing | Postman |
+This repository contains that codebase plus the security work I did on my own
+front-end code afterwards. It is not a rewrite of the application.
 
-## Project Structure
+## What's here
 
-## Features
-- Product management: add, edit, delete
-- Product search and category browsing
-- Image upload via multer
-- Login with Google reCAPTCHA v2 verification
-- Session-based authentication for admin and customer roles
+**[SECURITY.md](SECURITY.md)** — the full review: method, findings, fixes,
+and limitations.
 
-## My Contributions
-- Designed the UI and page layouts before implementation
-- Built the client-side pages: product listing, admin product forms,
-  login, and search
-- Integrated reCAPTCHA v2 into the login flow, including token
-  submission and reset handling on validation errors
-- Wired the front-end to the REST API and handled error states
-- Verified API responses with Postman during integration
+Summary of what the review found and changed:
 
-## Setup
-1. Install dependencies in both `sec2_gr8_fe_src` and `sec2_gr8_ws_src`
-   with `npm install`
-2. Import `sec2_gr8_database.sql` into MySQL
-3. Create a `.env` file in `sec2_gr8_ws_src` (see `.env.example`)
-4. Start the web service, then the front-end
+| Finding | Severity | Outcome |
+|---|---|---|
+| Stored XSS in three product-rendering files | High | Fixed — output escaping added |
+| 9 dependency vulnerabilities (1 critical, 5 high) | Mixed | Fixed — 9 → 0 |
+| 4 ESLint `detect-object-injection` warnings | — | Reviewed, assessed as false positives |
+| Client-controlled `admin_ID` | Medium | Out of scope — reported to the team |
 
-## Known Limitations
-This was a coursework project and is not production-hardened. Notably,
-passwords are stored and compared in plaintext rather than hashed;
-a production version would use bcrypt or Argon2. Sample data in the
-SQL file is fictional.
+The most serious issue, stored XSS, was found by manual code review — neither
+`npm audit` nor `eslint-plugin-security` detected it.
 
-## Design
+## Tools
 
-Interface designed in Figma before implementation:
-[View design file](https://www.figma.com/design/PQU2elERULsbe3Bgc1I7Fq/KpopAlbum)
+`npm audit` · ESLint with `eslint-plugin-security` · manual review against the
+OWASP Top 10 · browser DevTools for payload verification
 
-**Admin product management**
-![Admin product management](docs/screenshots/admin-product-management.png)
+## Original project
 
-**Storefront home**
-![Storefront home](docs/screenshots/storefront-home.png)
+The unmodified group project lives at
+[kpop-product-management](https://github.com/Kaninnat-phu/kpop-product-management).
 
-**Product detail**
-![Product detail](docs/screenshots/product-detail.png)
-
-*Screens shown are from the Figma design; implemented pages follow these layouts.*
-
-## Assets
-
-Album artwork shown is the property of the respective entertainment
-companies and is used here for non-commercial academic demonstration only.
+Album artwork in the application is the property of the respective
+entertainment companies and appears here for non-commercial academic
+demonstration only.
