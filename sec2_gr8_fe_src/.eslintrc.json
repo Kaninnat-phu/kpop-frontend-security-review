@@ -1,0 +1,6 @@
+{
+  "env": { "browser": true, "es2021": true },
+  "plugins": ["security"],
+  "extends": ["plugin:security/recommended"],
+  "parserOptions": { "ecmaVersion": 2021 }
+}

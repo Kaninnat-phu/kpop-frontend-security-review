@@ -1,0 +1,19 @@
+
+Oops! Something went wrong! :(
+
+ESLint: 8.57.1
+
+Error: ESLint configuration in .eslintrc.json » plugin:security/recommended is invalid:
+	- Unexpected top-level property "name".
+
+Referenced from: /Users/deft/Documents/kpop-product-management/sec2_gr8_fe_src/.eslintrc.json
+    at ConfigValidator.validateConfigSchema (/Users/deft/Documents/kpop-product-management/sec2_gr8_fe_src/node_modules/@eslint/eslintrc/dist/eslintrc.cjs:2177:19)
+    at ConfigArrayFactory._normalizeConfigData (/Users/deft/Documents/kpop-product-management/sec2_gr8_fe_src/node_modules/@eslint/eslintrc/dist/eslintrc.cjs:3019:19)
+    at ConfigArrayFactory._loadExtendedPluginConfig (/Users/deft/Documents/kpop-product-management/sec2_gr8_fe_src/node_modules/@eslint/eslintrc/dist/eslintrc.cjs:3239:25)
+    at ConfigArrayFactory._loadExtends (/Users/deft/Documents/kpop-product-management/sec2_gr8_fe_src/node_modules/@eslint/eslintrc/dist/eslintrc.cjs:3154:29)
+    at ConfigArrayFactory._normalizeObjectConfigDataBody (/Users/deft/Documents/kpop-product-management/sec2_gr8_fe_src/node_modules/@eslint/eslintrc/dist/eslintrc.cjs:3095:25)
+    at _normalizeObjectConfigDataBody.next (<anonymous>)
+    at ConfigArrayFactory._normalizeObjectConfigData (/Users/deft/Documents/kpop-product-management/sec2_gr8_fe_src/node_modules/@eslint/eslintrc/dist/eslintrc.cjs:3040:20)
+    at _normalizeObjectConfigData.next (<anonymous>)
+    at ConfigArrayFactory.loadInDirectory (/Users/deft/Documents/kpop-product-management/sec2_gr8_fe_src/node_modules/@eslint/eslintrc/dist/eslintrc.cjs:2886:28)
+    at CascadingConfigArrayFactory._loadConfigInAncestors (/Users/deft/Documents/kpop-product-management/sec2_gr8_fe_src/node_modules/@eslint/eslintrc/dist/eslintrc.cjs:3871:46)
