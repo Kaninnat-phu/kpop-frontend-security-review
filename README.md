@@ -31,6 +31,17 @@ Summary of what the review found and changed:
 The most serious issue, stored XSS, was found by manual code review — neither
 `npm audit` nor `eslint-plugin-security` detected it.
 
+## Stored XSS — before and after
+
+The same payload (`<img src=x onerror=alert(1)>`) as a product name, rendered
+through the vulnerable code path and through the patched one:
+
+| Unescaped — script executes | Escaped — renders as inert text |
+|---|---|
+| ![XSS fires](docs/security/xss-before.png) | ![XSS neutralised](docs/security/xss-after.png) |
+
+Dependency scan results are in [SECURITY.md](SECURITY.md).
+
 ## Tools
 
 `npm audit` · ESLint with `eslint-plugin-security` · manual review against the
